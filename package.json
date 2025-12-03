@@ -1,5 +1,5 @@
 {
-  "name": "single-flight-lib",
+  "name": "@nhlinh123/single-flight",
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",

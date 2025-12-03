@@ -20,7 +20,7 @@ Ideal for:
 ## Installation
 
 ```bash
-npm install single-flight-lib rxjs
+npm install @nhlinh123/single-flight rxjs
 ```
 *(Note: `rxjs` is a peer dependency. `react` and `@angular/core` are optional peer dependencies if you use those specific adapters.)*
 
@@ -31,7 +31,7 @@ npm install single-flight-lib rxjs
 The `SingleFlight` class is the heart of the library.
 
 ```typescript
-import { SingleFlight } from 'single-flight-lib';
+import { SingleFlight } from '@nhlinh123/single-flight';
 
 const sf = new SingleFlight();
 
@@ -57,7 +57,7 @@ sf.execute('settings', () => http.get('/api/settings')).subscribe();
 For quick, one-off usage without instantiating a class.
 
 ```typescript
-import { singleFlightAsync, singleFlight } from 'single-flight-lib';
+import { singleFlightAsync, singleFlight } from '@nhlinh123/single-flight';
 
 // Promise
 await singleFlightAsync('my-key', () => myAsyncOperation());
@@ -71,7 +71,7 @@ singleFlight('my-key', () => myObservable$).subscribe();
 Automatically deduplicate method calls based on arguments.
 
 ```typescript
-import { SingleFlightDecorator } from 'single-flight-lib';
+import { SingleFlightDecorator } from '@nhlinh123/single-flight';
 
 class UserService {
   // Generates key "user-123" when calling getUser('123')
@@ -93,7 +93,7 @@ service.getUser('1');
 Use `useSingleFlight` to manage async state with deduplication in React components.
 
 ```tsx
-import { useSingleFlight } from 'single-flight-lib';
+import { useSingleFlight } from '@nhlinh123/single-flight';
 
 const UserProfile = ({ userId }) => {
   const { data, loading, error, refetch } = useSingleFlight(
@@ -114,7 +114,7 @@ Inject `SingleFlightService` to share a global deduplication registry across you
 
 ```typescript
 import { Component, OnInit } from '@angular/core';
-import { SingleFlightService } from 'single-flight-lib';
+import { SingleFlightService } from '@nhlinh123/single-flight';
 
 @Component({ ... })
 export class MyComponent implements OnInit {
